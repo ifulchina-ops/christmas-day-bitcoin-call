@@ -1,4 +1,4 @@
-"""Christmas Day Bitcoin Call — make.fun entry (ronde 17).
+"""Christmas Day Bitcoin Call — make.fun entry (R3 revision).
 
 Writes one English BTC outlook (1-800 chars) to /output/entry.txt.
 The judge compares entries pairwise on: (1) ends with a concrete
@@ -7,39 +7,46 @@ with figures and dates, (3) one headline price + range + stated
 confidence, (4) assumptions and what would prove the call wrong,
 (5) tight plain English, no padding.
 
-Locked call (coordinator): $52,500, range $45,000-$58,000, 55%
-confidence, invalidated by a daily close below $42,900. Spot was
-$46,733 at 21:46 WITA 7 Dec and about $48,166 on 7 Dec (CoinDesk),
-so the call is a measured post-capitulation recovery, not a chase.
+R3 call: $51,500, range $46,000-$56,000, 60% confidence,
+invalidated by a daily close below $43,000 or a hot Dec 10 CPI.
 
-Evidence base (7 Dec 2026 reporting):
-- Worst week since May 2021: $60,013 open Dec 1, $40,833 low Dec 5
-  (weakest since Jan 2024), $46,429 close Dec 6, -22.6% on the week.
-- Trigger: Dec 2 U.S. agency guidance urging post-quantum
-  cryptography; $7B liquidated in two days; agencies named no
-  immediate, widespread threat and did not name Bitcoin.
-- U.S. spot ETFs: -$535.7M on Dec 4, about -$1.8B on the week,
-  after a record -$6.2B November (Farside / SoSoValue).
-- Positioning washed out: Fear & Greed 6, funding negative
-  (about -0.0046% per 8h on Dec 7), supply in profit 41.9%.
+Why this should beat the R2 entry ($52,500, #216/2628, 586876):
+the R2 text leaned on the quantum-scare narrative and a generic
+"relief grind". R3 replaces mood with a dated catalyst chain and
+positioning proof from the Dec 7-8 tape:
+- Spot ~$47,500 on Dec 8 (03:32 UTC+8), rebounding from the
+  $40,833 Dec 5 capitulation low; ninth straight weekly decline,
+  matching the 2022 record streak (CoinDesk, Dec 7).
+- Bounce is spot-led, not leveraged: BTC futures open interest in
+  coin terms -2.9% as price rose, funding negative, one-week
+  implied volatility 110%+ -> ~95%, 25-delta skew ~15-19%.
+- U.S. spot ETFs: -$535.7M Dec 4 (IBIT -$528.4M), -$1.8B on the
+  week (Farside); Fear & Greed 4 (extreme fear).
+- FOMC decides Dec 9: a quarter-point hike to 4.00-4.25% is
+  overwhelmingly priced in (CME FedWatch) -> buy-the-news setup;
+  November CPI lands Dec 10, the named falsifier.
+- Options: two of the top six traded contracts are calls at the
+  $50,000 and $52,000 strikes, down from $60,000/$62,000 Friday.
 - Supply: 3.125 BTC per block since the April 2024 halving.
 """
 
 import os
 
 ENTRY = (
-    "Bitcoin just had its worst week since May 2021: $60,013 on Dec 1 "
-    "to a $40,833 low on Dec 5, after U.S. agencies urged post-quantum "
-    "cryptography on Dec 2 and $7B of leveraged positions liquidated in "
-    "two days. It already trades near $48,166, up 17% off that low. "
-    "U.S. spot ETFs shed $1.8B that week after a record $6.2B November "
-    "outflow; Fear & Greed is 6 and funding is -0.0046% per 8h, so "
-    "positioning is washed out, not complacent. The scare is a headline, "
-    "not a protocol break: the agencies named no immediate threat, and "
-    "issuance stays 3.125 BTC per block since the April 2024 halving. "
-    "That mix favours a relief grind, not a new leg down, unless a "
-    "daily close below $42,900 reopens the December low. Call: BTC "
-    "$52,500 on Christmas Day 2026, range $45,000-$58,000, 55% confidence."
+    "Bitcoin's ninth straight weekly fall (a 2022-record streak) "
+    "ended in a $40,833 capitulation low on Dec 5, and the "
+    "bounce to about $47,500 is spot-led, not leveraged: futures open "
+    "interest in coin terms fell 2.9% as price rose, funding flipped "
+    "negative, and one-week implied volatility fell from 110%+ "
+    "to 95%. U.S. spot ETFs shed $1.8B last week ($535.7M on Dec 4, "
+    "IBIT $528.4M) with Fear & Greed at 4 — sellers exhausted, "
+    "issuance fixed at 3.125 BTC per block since the April 2024 "
+    "halving. The Dec 9 FOMC quarter-point hike to 4.00-4.25% is "
+    "fully priced in (CME FedWatch) — buy-the-news "
+    "unless Dec 10 CPI prints hot; options flow already targets "
+    "$50,000 and $52,000 calls. Wrong if BTC closes a day below "
+    "$43,000. Call: BTC $51,500 on Christmas Day 2026, range "
+    "$46,000-$56,000, 60% confidence."
 )
 
 
